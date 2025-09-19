@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    @model Caso3
+
+    <h1>Hola desde Caso3</h1>
+    <h4> Ingrese el peso y la estatura de la persona: </h4>
+    <form>
+        <label text="peso">Peso (kg):</label>
+        <input type="number" name="Peso" placeholder="Peso en kilogramos" required />
+        <br />
+        <label text="estatura">Estatura (m):</label>
+        <input type="number" name="Estatura" placeholder="Estatura en metros" step="0.01" required />
+        <br />
+        <button type="submit">Calcular IMC</button>
+    </form>
+    <br/>
+    <br/>
+
+    @if(Model.Peso > 0 && Model.Estatura > 0)
+    {
+        
+        <h2>Resultados:</h2>
+        <ul>
+            <li> Peso: @Model.Peso kg </li>
+            <li> Estatura: @Model.Estatura m </li>
+            <li> IMC: @Model.GradoObesidad </li>
+    </ul>
+    }
+</body>
+</html>
+

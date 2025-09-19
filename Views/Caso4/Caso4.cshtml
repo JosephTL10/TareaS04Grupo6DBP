@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1> Hola desde Caso 4</h1>
+
+@model Caso4
+
+    <h3> Somos una empresa de Transportes y este es el precio de nuestros pasajes: </h3>
+
+    <h4> Precio: @Model.PrecioNormal</h4>
+
+    <form asp-action="HallarChocolates" method="post">
+        <!-- Campo oculto para mantener el precio normal -->
+        <input type="hidden" name="PrecioNormal" value="@Model.PrecioNormal" />
+        <label>¿Cuántos pasajes desea comprar?</label>
+        <input type="number" name="Cantidad" placeholder="Cantidad de Pasajes" required />
+        <br />
+        <button type="submit">Calcular Precio Total</button>
+        <br />
+    </form>
+
+    <h5> Nuestros precios en Semana Santa aumentan un %35, en semana santa le saldria en total: </h5>
+    @if (Model.Cantidad > 0)
+    {
+        <h4>Precio total: @Math.Round(Model.PrecioSemanaSanta, 2)</h4>
+        <h5>Chocolates de obsequio: @Model.Chocolates</h5>
+    }
+
+    
+</body>
+</html>

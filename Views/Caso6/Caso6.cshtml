@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    @model Caso6
+    <h4> Hola desde Caso 6</h4>
+    <br/>
+    <br/>
+    <form>
+        <h5> Esta es la pestaña de Vendedor: </h5>
+        <br/>
+        <label text="Precio">Ingrese el Precio del Producto: </label>
+        <input type="text" name="Precio" />
+        <br/>
+        <br/>
+        <br/>
+        <h5> Esta es la pestaña Cliente: </h5>
+        <p>Tendrá un descuento 10% + 10%</p>
+        <br/>
+        <label text="Cantidad">Ingrese Cuantas Unidades desea comprar: </label>
+        <input type="text" name="Cantidad" />
+        <br/>
+        <br/>
+        <input type="submit" value="Calcular Total a Pagar" />
+        <br/>
+    </form>
+
+    @if(Model.ImporteCompra > 0)
+    {
+        <h2>Resultados:</h2>
+        <ul>
+
+            <li> El primer descuento será de: @Model.Descuento1</li>
+            <li> El segundo descuento será de: @Model.Descuento2</li>
+            <li> El importe de la compra es de: @Model.ImporteCompra</li>
+            <li> El importe del descuento es de: @Model.ImporteDescuento</li>
+            <li> El importe total a pagar es de: @Model.ImportePagar</li
+        </ul>
+    }
+</body>
+</html>

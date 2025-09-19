@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    @model Caso5
+
+    <h1> Hola desde Caso 5</h1>
+    <h4> Esta es la pestaña de administrador: </h4>
+
+    <h6> Ingrese el precio de unidad del cuaderno de 100 hojas: </h6>
+    <form>
+        <label text="precio">Precio:</label>
+        <input type="number" name="Precio" placeholder="Precio del cuaderno" required />
+        <br />
+        <label text="Transporte">Cuota de Transporte x km:</label>
+        <input type="number" name="CuotaKilometro" placeholder="Cuota de Transporte" required />
+        <br />
+
+    <h4> Esta es la pestaña de cliente: </h4>
+    <h6> Ingrese la cantidad de cuadernos que desea comprar: </h6>
+    <p> Tendrá un 12% de descuento en su importe de compra.</p>
+    
+        <label text="cantidad">Cantidad:</label>
+        <input type="number" name="Cantidad" placeholder="Cantidad de cuadernos" required />
+        <br />
+        <label text="Distancia">Distancia de envío: </label>
+        <input type="number" name="Distancia" placeholder="Distancia en km" required />
+        <br /> 
+        <button type="submit">Calcular Importe a pagar</button>
+    </form>
+    <br/>
+    @if(Model.ImporteTotal > 0){
+        <h2>Resultados:</h2> 
+        <ul>
+            <li> Precio Unitario: @Model.Precio </li>
+            <li> Cantidad de cuadernos: @Model.Cantidad </li>
+            <li> Importe a pagar sin descuento ni transporte: @Model.ImporteCompra</li>
+            <li> Su descuento es de: @Model.ImporteDescuento</li>
+            <li> Cuota por km: @Model.CuotaKilometro </li>
+            <li> Distancia de envío: @Model.Distancia km </li>
+            <li> Importe por transporte: @Model.ImporteTransporte </li>
+            <li> Importe a pagar con descuento: @Math.Round(Model.ImporteTotal, 2) </li>
+        </ul>
+    }
+    
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    @model List<Caso2>
+    
+    <h1>Hola desde Caso2</h1>
+    <form asp-action="CalcularDescuento" method="post">
+        <h3> Ingrese el producto que desee adquirir: </h3>
+        <label text="producto">Producto:</label>
+        <input type="text" name="Marcas" placeholder="Nombre del yogurt" required />
+        <br />
+
+        <label text="text">Cantidad de litros:</label>
+        <input type="number" name="Cantidad" placeholder="Cantidad de litros" required />
+        <br />
+
+        <button type="submit">Agregar al carrito: </button>
+        
+    </form>
+
+    @{
+        double Importetotal = 0;
+    }
+    <br/>
+    <br/>
+    <h2> Carrito de Compras: </h2>
+    <ul>
+        @foreach (var compra in Model)
+        {
+        
+            var marcaNormalizada = compra.Marcas.ToLower().Replace(" ", "");
+
+            if (marcaNormalizada.Equals("laive"))
+            {
+                compra.Precio = 3.90;
+            }
+            else if (marcaNormalizada.Equals("gloria"))
+            {
+                compra.Precio = 3.80;
+            }
+            else if (marcaNormalizada.Equals("puravida"))
+            {
+                compra.Precio = 4.20;
+            }
+            else if (marcaNormalizada.Equals("milkito"))
+            {
+                compra.Precio = 3.60;
+            }
+            else
+            {
+                compra.Precio = 0; // Marca desconocida
+            }
+            // Calcular total con descuento (se hace una sola vez)
+            double TotalConDescuento = (compra.Precio * compra.Cantidad) - ((compra.Precio * compra.Cantidad) * compra.Descuento);
+            Importetotal += TotalConDescuento;
+
+            <li>
+                Marca: @compra.Marcas litros: @compra.Cantidad Total: @Math.Round(TotalConDescuento, 2)
+            </li>
+        }
+
+    </ul>
+
+    <h3> Importe total a pagar:  @Math.Round(Importetotal, 2) </h3>
+
+</body>
+</html>
